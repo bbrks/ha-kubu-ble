@@ -9,7 +9,7 @@
 This Home Assistant integration provides support for local/offline Kubu Bluetooth door and window sensors.
 It uses Home Assistant's own Bluetooth adapter (or an ESPHome Bluetooth proxy). You don't need a Kubu hub.
 
-TODO screenshot: device page (use Screenshot_20261130_130506-redacted.png)
+<img width="1262" height="755" alt="ha-kubu-ble device page for a Kubu Retro Pro (Avantis MagnaBolt) sensor showing door, lock, tamper, vibration and excessive force sensors, battery, voltage and firmware diagnostics, and recent lock and door activity" src="https://github.com/user-attachments/assets/b48dab45-eedf-44c2-8923-44aa797da257" />
 
 Kubu sensors encrypt state with a key stored in Kubu's cloud.
 The Kubu cloud is only **needed once**: you sign in at setup, the integration gets each sensor's key, and from then on reads the sensors locally over Bluetooth.
@@ -96,7 +96,7 @@ The sign-in token stays saved, so turning offline mode off again doesn't need yo
 
 The account entry has a **Kubu cloud** device, which shows how the cloud side is doing:
 
-TODO screenshot: Kubu cloud device (Screenshot_20261130_130450.png)
+<img width="841" height="389" alt="ha-kubu-ble Kubu cloud service device showing cloud status, last check, last successful check, next check, sensors in account and a Check now button" src="https://github.com/user-attachments/assets/c83dd068-d8f9-4356-9578-6ad2e2b67e0e" />
 
 - **Status**: OK, can't reach Kubu, sign-in expired, offline mode, or not checked yet.
 - **Last check**, **Last successful check** and **Next check**. *Last check* also says why it ran (startup, daily check, new sensor heard, a sensor key stopped working, Check now).
@@ -127,7 +127,7 @@ type: custom:kubu-ble-card
 device_id: <your sensor's device>
 ```
 
-TODO screenshot: full card (Screenshot_20261130_130426.png)
+<img width="1003" height="913" alt="ha-kubu-ble Dashboard Card showing Front door locked status, history and other Kubu Retro Pro (Avantis MagnaBolt) sensor stats and card configuration via visual editor" src="https://github.com/user-attachments/assets/c8e2ce14-55bd-444d-a67d-f63a37d4d155" />
 
 It shows the sensor's state the way the Kubu app does ("Locked", "Unlocked, closed", "Open", "Tamper alert", "Out of range"), with:
 
@@ -156,10 +156,6 @@ Tap it, or any part of it, for more details.
 | `activity_hours` | `24` | How far back recent activity and "since" look. |
 
 With `compact: true`, only the icon, name, status and a low battery show by default. Turn on any other part with its `show_` option.
-
-With `show_since`, `show_battery`, `show_firmware` and `show_details` turned off:
-
-TODO screenshot: smaller card (Screenshot_20261130_130331.png)
 
 ## Problems and reports
 
