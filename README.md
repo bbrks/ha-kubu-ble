@@ -9,7 +9,7 @@
 This Home Assistant integration provides support for local/offline Kubu Bluetooth door and window sensors.
 It uses Home Assistant's own Bluetooth adapter (or an ESPHome Bluetooth proxy). You don't need a Kubu hub.
 
-<img width="1235" height="889" alt="Home Assistant screenshot of a Kubu BLE device" src="https://github.com/user-attachments/assets/d97d9081-0ac8-4651-ac54-00e9ebe755c7" />
+TODO screenshot: device page (use Screenshot_20261130_130506-redacted.png)
 
 Kubu sensors encrypt state with a key stored in Kubu's cloud.
 The Kubu cloud is only **needed once**: you sign in at setup, the integration gets each sensor's key, and from then on reads the sensors locally over Bluetooth.
@@ -72,7 +72,8 @@ Home Assistant should find your sensors by itself and list them under `Settings 
 [![Open your Home Assistant instance and start setting up Kubu BLE.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=kubu_ble)
 
 1. Sign in with your Kubu email and password.
-2. That's it. You get one entry for your Kubu account, with every sensor Home Assistant can hear in it.
+2. Optional: tick **Offline mode** if you don't want Home Assistant to contact Kubu after setup (see [Offline mode](#offline-mode)).
+3. That's it. You get one entry for your Kubu account, with every sensor Home Assistant can hear in it.
 
 After that:
 
@@ -95,8 +96,10 @@ The sign-in token stays saved, so turning offline mode off again doesn't need yo
 
 The account entry has a **Kubu cloud** device, which shows how the cloud side is doing:
 
-- **Status**: OK, can't reach Kubu, sign-in expired, or offline mode.
-- **Last check**, **Last successful check** and **Next check**. *Last check* also says why it ran (startup, daily check, new sensor heard, Check now).
+TODO screenshot: Kubu cloud device (Screenshot_20261130_130450.png)
+
+- **Status**: OK, can't reach Kubu, sign-in expired, offline mode, or not checked yet.
+- **Last check**, **Last successful check** and **Next check**. *Last check* also says why it ran (startup, daily check, new sensor heard, a sensor key stopped working, Check now).
 - **Sensors in account**: how many sensors your Kubu account has. Its `sensors` attribute lists each one's name, whether it is set up here, and whether Home Assistant can hear it.
 - **Check now**: checks your Kubu account straight away. This also works in offline mode, because you asked for it.
 
@@ -123,6 +126,8 @@ Edit a dashboard, choose *Add card*, and search for *Kubu sensor*, or use YAML:
 type: custom:kubu-ble-card
 device_id: <your sensor's device>
 ```
+
+TODO screenshot: full card (Screenshot_20261130_130426.png)
 
 It shows the sensor's state the way the Kubu app does ("Locked", "Unlocked, closed", "Open", "Tamper alert", "Out of range"), with:
 
@@ -151,6 +156,10 @@ Tap it, or any part of it, for more details.
 | `activity_hours` | `24` | How far back recent activity and "since" look. |
 
 With `compact: true`, only the icon, name, status and a low battery show by default. Turn on any other part with its `show_` option.
+
+With `show_since`, `show_battery`, `show_firmware` and `show_details` turned off:
+
+TODO screenshot: smaller card (Screenshot_20261130_130331.png)
 
 ## Problems and reports
 
